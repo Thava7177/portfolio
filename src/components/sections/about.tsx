@@ -23,11 +23,18 @@ export function About() {
               />
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
                 <Image
-                  src={personal.aboutImage}
+                  src={personal.aboutImageLight}
                   alt={`${personal.name} portrait`}
                   fill
                   sizes="(min-width: 1024px) 320px, 80vw"
-                  className="object-cover"
+                  className="object-cover dark:hidden"
+                />
+                <Image
+                  src={personal.aboutImageDark}
+                  alt={`${personal.name} portrait`}
+                  fill
+                  sizes="(min-width: 1024px) 320px, 80vw"
+                  className="hidden object-cover dark:block"
                 />
               </div>
             </div>

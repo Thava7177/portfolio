@@ -87,14 +87,25 @@ and `sitemap.xml`.
 
 ### Updating images
 
-Drop new source images into `asset/`, then run:
+Drop new certificate images into `asset/`, then run:
 
 ```bash
 node scripts/optimize-images.mjs
 ```
 
-This resizes and compresses them into `public/images/` and
-`public/certificates/`.
+This resizes and compresses them into `public/certificates/`.
+
+The hero and about-section photos are handled separately. Replace
+`asset/profile-source.png` (hero/passport photo), `asset/profile-about-light-source.png`,
+and `asset/profile-about-dark-source.png` (about section, shown in light/dark mode
+respectively), then run:
+
+```bash
+node scripts/process-profile-images.mjs
+```
+
+This writes `public/images/profile.jpg`, `public/images/profile-about-light.jpg`,
+and `public/images/profile-about-dark.jpg`.
 
 ## Deploying to Netlify
 

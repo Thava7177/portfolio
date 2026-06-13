@@ -4,26 +4,12 @@ import path from "path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const assetDir = path.join(root, "asset");
-const imagesOut = path.join(root, "public", "images");
 const certsOut = path.join(root, "public", "certificates");
 
-await mkdir(imagesOut, { recursive: true });
 await mkdir(certsOut, { recursive: true });
 
-const profileShots = [
-  {
-    src: "Thava prof photo.jpg",
-    out: path.join(imagesOut, "profile.jpg"),
-    width: 800,
-    quality: 85,
-  },
-  {
-    src: "Thava casual.jpg",
-    out: path.join(imagesOut, "profile-about.jpg"),
-    width: 900,
-    quality: 82,
-  },
-];
+// profile.jpg / profile-about-light.jpg / profile-about-dark.jpg are
+// generated separately by scripts/process-profile-images.mjs.
 
 const certificates = [
   {
@@ -55,16 +41,6 @@ const certificates = [
     out: path.join(certsOut, "bsc-degree.jpg"),
   },
 ];
-
-for (const shot of profileShots) {
-  const input = path.join(assetDir, shot.src);
-  await sharp(input)
-    .rotate()
-    .resize({ width: shot.width, withoutEnlargement: true })
-    .jpeg({ quality: shot.quality, mozjpeg: true })
-    .toFile(shot.out);
-  console.log(`profile: ${shot.src} -> ${path.relative(root, shot.out)}`);
-}
 
 for (const cert of certificates) {
   const input = path.join(assetDir, cert.src);

@@ -12,7 +12,8 @@ export const personal = {
   phone: "+91 6374676042",
   resumeUrl: "/Thavamurugan_M_Resume.pdf",
   profileImage: "/images/profile.jpg",
-  aboutImage: "/images/profile-about.jpg",
+  aboutImageLight: "/images/profile-about-light.jpg",
+  aboutImageDark: "/images/profile-about-dark.jpg",
   social: {
     github: "https://github.com/Thava7177",
     linkedin: "https://www.linkedin.com/in/thavamurugan-m-aaaa43314",

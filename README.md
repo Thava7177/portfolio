@@ -6,7 +6,11 @@ Netlify.
 
 - Hero, about, experience, projects, skills, certifications & education,
   blog, and a working contact form
-- Light / dark theme toggle
+- Cartographic design: topographic contours, live cursor lat/long readout,
+  "feature inspector" profile card
+- Light / dark theme, Ctrl/⌘ + K command palette, filterable projects,
+  certificate gallery lightbox, active-section navigation
+- SEO: Open Graph image, sitemap, JSON-LD (Person + BlogPosting), custom 404
 - Fully static output — no server required
 
 ## Tech stack
@@ -36,7 +40,11 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build
 ```
 
-This generates a fully static site in the `out/` directory (`npm run start`
+This generates a fully static site in the `out/` directory. A `postbuild`
+step (`scripts/fix-export-prefetch.mjs`) then fixes a Next.js 16 static-export
+quirk so client-side page prefetching works on static hosts like Netlify. Always
+build with `npm run build` (not `npx next build`) so this step runs. The site
+is written to `out/` (`npm run start`
 does **not** apply — the site is static, not server-rendered). To preview the
 static build locally:
 
@@ -55,7 +63,7 @@ src/
   data/resume.ts        all resume/profile content — single source of truth
   lib/blog.ts           blog post loading & parsing helpers
 public/
-  images/              profile photos
+  images/              profile photo
   certificates/        certificate images shown in the Education section
 scripts/optimize-images.mjs   resizes/compresses images from asset/ into public/
 ```
@@ -95,17 +103,14 @@ node scripts/optimize-images.mjs
 
 This resizes and compresses them into `public/certificates/`.
 
-The hero and about-section photos are handled separately. Replace
-`asset/profile-source.png` (hero/passport photo), `asset/profile-about-light-source.png`,
-and `asset/profile-about-dark-source.png` (about section, shown in light/dark mode
-respectively), then run:
+The hero photo is handled separately. Replace `asset/profile-source.png`,
+then run:
 
 ```bash
 node scripts/process-profile-images.mjs
 ```
 
-This writes `public/images/profile.jpg`, `public/images/profile-about-light.jpg`,
-and `public/images/profile-about-dark.jpg`.
+This writes `public/images/profile.jpg`.
 
 ## Deploying to Netlify
 
@@ -120,10 +125,11 @@ and `public/images/profile-about-dark.jpg`.
 
 ## Things to double-check before/after deploying
 
-- **Site URL**: `src/app/layout.tsx`, `src/app/sitemap.ts`, and
-  `src/app/robots.ts` use a placeholder domain
-  (`https://thavamurugan.dev`). Update these to your real Netlify URL or
-  custom domain.
+- **Site URL**: `siteUrl` in `src/data/resume.ts` is a placeholder
+  (`https://thavamurugan.dev`). It feeds metadata, the sitemap, robots.txt and
+  JSON-LD — update it to your real Netlify URL or custom domain.
+- **Map coordinates / availability**: `personal.coordinates`, `personal.available`
+  and `personal.roles` (the rotating hero words) are also in `src/data/resume.ts`.
 - **Social links**: verify the LinkedIn and HackerRank URLs in
   `src/data/resume.ts` (`personal.social`).
 - **Personal projects**: the personal/academic projects in

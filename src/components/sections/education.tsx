@@ -1,94 +1,105 @@
 import Image from "next/image";
-import { Award, GraduationCap, ZoomIn } from "lucide-react";
+import { Award, GraduationCap, Maximize2 } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
-import { ImageLightbox } from "@/components/image-lightbox";
+import { Accent, SectionHeading } from "@/components/section-heading";
+import { LightboxGallery, LightboxTrigger } from "@/components/image-lightbox";
 import { certifications, education } from "@/data/resume";
 
 export function Education() {
+  const slides = [
+    ...education.filter((e) => e.image).map((e) => ({ src: e.image!, alt: `${e.degree} certificate` })),
+    ...certifications.filter((c) => c.image).map((c) => ({ src: c.image!, alt: c.title })),
+  ];
+
   return (
-    <section
-      id="certifications"
-      className="section-padding border-b border-card-border/80 bg-card/40"
-    >
+    <section id="certifications" className="section-padding relative border-t border-card-border">
       <Container>
         <SectionHeading
-          eyebrow="Education & Certifications"
-          title="Academic background & credentials"
-          description="My formal education plus certifications earned along the way — from programming fundamentals to skill assessments and workshops."
+          index="05"
+          eyebrow="Credentials"
+          title={
+            <>
+              Education &amp; <Accent>certifications</Accent>.
+            </>
+          }
+          description="Formal education plus credentials earned along the way, from programming fundamentals to skill assessments and workshops."
         />
 
-        <div className="mb-14 grid gap-6 sm:grid-cols-2">
-          {education.map((edu, i) => (
-            <AnimatedSection key={edu.degree} delay={i * 0.08} className="glow-card p-6">
-              <div className="flex items-start gap-4">
-                <div className="rounded-xl bg-accent/10 p-3 text-accent">
-                  <GraduationCap size={22} />
+        <LightboxGallery slides={slides}>
+          {/* Education timeline */}
+          <div className="mb-4 grid gap-4 md:grid-cols-2">
+            {education.map((edu, i) => (
+              <AnimatedSection
+                key={edu.degree}
+                delay={i * 0.08}
+                className="card spotlight flex flex-col p-7"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
+                    <GraduationCap size={22} />
+                  </span>
+                  <span className="font-mono text-xs text-muted">{edu.period}</span>
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-bold">{edu.degree}</h3>
-                  <p className="text-sm text-muted">{edu.institution}</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="text-muted">{edu.period}</span>
-                    <span className="text-muted">•</span>
-                    <span className="font-medium text-accent">{edu.score}</span>
-                  </div>
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight">{edu.degree}</h3>
+                <p className="mt-1 text-sm text-muted">{edu.institution}</p>
+                <div className="mt-6 flex items-center justify-between border-t border-card-border pt-4">
+                  <span className="text-sm font-medium text-accent">{edu.score}</span>
                   {edu.image && (
-                    <ImageLightbox src={edu.image} alt={`${edu.degree} certificate`}>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
-                        <ZoomIn size={12} />
-                        View certificate
+                    <LightboxTrigger src={edu.image} alt={`${edu.degree} certificate`}>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground">
+                        <Maximize2 size={12} /> Certificate
                       </span>
-                    </ImageLightbox>
+                    </LightboxTrigger>
                   )}
                 </div>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
+              </AnimatedSection>
+            ))}
+          </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert, i) => (
-            <AnimatedSection
-              key={cert.title}
-              delay={(i % 3) * 0.08}
-              className="glow-card flex flex-col overflow-hidden"
-            >
-              {cert.image ? (
-                <ImageLightbox src={cert.image} alt={cert.title}>
-                  <div className="group relative h-40 w-full">
-                    <Image
-                      src={cert.image}
-                      alt={cert.title}
-                      fill
-                      sizes="(min-width: 1024px) 360px, 90vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-opacity group-hover:bg-black/40 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground">
-                        <ZoomIn size={12} />
-                        View certificate
+          {/* Certifications */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {certifications.map((cert, i) => (
+              <AnimatedSection
+                key={cert.title}
+                delay={(i % 4) * 0.06}
+                className="card spotlight group flex flex-col overflow-hidden"
+              >
+                {cert.image ? (
+                  <LightboxTrigger src={cert.image} alt={cert.title} className="w-full">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-card-border bg-surface">
+                      <Image
+                        src={cert.image}
+                        alt={cert.title}
+                        fill
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
+                      <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-card/90 text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100">
+                        <Maximize2 size={14} />
                       </span>
                     </div>
+                  </LightboxTrigger>
+                ) : (
+                  <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-card-border bg-surface">
+                    <div className="absolute inset-0 bg-grid opacity-70" />
+                    <div className="relative grid h-16 w-16 place-items-center rounded-2xl border border-accent-2/30 bg-accent-2/10 text-accent-2">
+                      <Award size={28} />
+                    </div>
                   </div>
-                </ImageLightbox>
-              ) : (
-                <div className="flex h-40 items-center justify-center bg-accent/5">
-                  <Award size={36} className="text-accent" />
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    {cert.issuer.split(" — ")[0]} · {cert.date}
+                  </p>
+                  <h3 className="mt-2 text-sm font-semibold leading-snug">{cert.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{cert.description}</p>
                 </div>
-              )}
-              <div className="flex flex-1 flex-col p-5">
-                <h4 className="font-bold leading-snug">{cert.title}</h4>
-                <p className="mt-1 text-xs font-semibold text-accent">{cert.issuer}</p>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                  {cert.description}
-                </p>
-                <p className="mt-3 text-xs text-muted">{cert.date}</p>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </LightboxGallery>
       </Container>
     </section>
   );

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, Phone, Send, Trophy } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
+import { TopoBackground } from "@/components/topo-background";
 import { personal } from "@/data/resume";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -17,13 +19,24 @@ function encode(data: Record<string, string>) {
     .join("&");
 }
 
+const inputCls =
+  "peer w-full rounded-xl border border-card-border bg-background/60 px-4 pb-2.5 pt-6 text-sm outline-none transition-colors placeholder-transparent focus:border-accent focus-visible:outline-none focus:ring-4 focus:ring-accent/10 focus:bg-background";
+const labelCls =
+  "pointer-events-none absolute left-4 top-2 text-[11px] font-medium text-muted transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent";
+
+const channels = [
+  { label: "LinkedIn", href: personal.social.linkedin, Icon: LinkedinIcon, handle: "in/thavamurugan-m" },
+  { label: "GitHub", href: personal.social.github, Icon: GithubIcon, handle: "@Thava7177" },
+  { label: "HackerRank", href: personal.social.hackerrank, Icon: Trophy, handle: "thavamurugan7177" },
+  { label: "Phone", href: `tel:${personal.phone.replace(/\s/g, "")}`, Icon: Phone, handle: personal.phone },
+];
+
 export function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
@@ -45,145 +58,179 @@ export function Contact() {
     }
   };
 
-  return (
-    <section id="contact" className="section-padding">
-      <Container>
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let's build something together"
-          description="Have a role, project, or question in mind? My inbox is open — I usually reply within a day or two."
-        />
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = personal.social.email;
+    }
+  };
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr]">
-          <AnimatedSection className="space-y-4">
+  return (
+    <section id="contact" className="section-padding relative overflow-hidden border-t border-card-border">
+      <TopoBackground className="absolute inset-0 h-full w-full opacity-70" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]"
+      />
+      <Container className="relative">
+        <AnimatedSection className="mx-auto max-w-3xl text-center">
+          <p className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-muted">
+            <span className="text-accent">07</span>
+            <span className="h-px w-8 bg-card-border" />
+            Contact
+          </p>
+          <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            Got a role or project?{" "}
+            <em className="font-serif font-normal italic text-accent">Let&rsquo;s talk.</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-muted sm:text-lg">
+            I&rsquo;m open to full-time roles, freelance GIS / web work and interesting
+            collaborations. I usually reply within a day.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href={personal.social.email}
-              className="glow-card flex items-center gap-4 p-5"
+              className="group inline-flex items-center gap-3 rounded-full bg-foreground py-3 pl-5 pr-3 text-sm font-medium text-background transition-all hover:bg-accent hover:text-accent-fg sm:text-base"
             >
-              <div className="rounded-xl bg-accent/10 p-3 text-accent">
-                <Mail size={20} />
-              </div>
-              <div className="overflow-hidden">
-                <p className="text-sm text-muted">Email</p>
-                <p className="truncate font-medium">{personal.email}</p>
-              </div>
+              <Mail size={18} />
+              {personal.email}
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15">
+                <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
+              </span>
             </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex h-14 items-center gap-2 rounded-full border border-card-border bg-card/70 px-5 text-sm font-medium backdrop-blur transition-colors hover:border-foreground/30"
+              aria-live="polite"
+            >
+              {copied ? <Check size={16} className="text-accent" /> : <Copy size={16} />}
+              {copied ? "Copied!" : "Copy email"}
+            </button>
+          </div>
+        </AnimatedSection>
 
-            <a href={`tel:${personal.phone}`} className="glow-card flex items-center gap-4 p-5">
-              <div className="rounded-xl bg-accent/10 p-3 text-accent">
-                <Phone size={20} />
-              </div>
-              <div>
-                <p className="text-sm text-muted">Phone</p>
-                <p className="font-medium">{personal.phone}</p>
-              </div>
-            </a>
-
-            <div className="glow-card flex items-center gap-4 p-5">
-              <div className="rounded-xl bg-accent/10 p-3 text-accent">
-                <MapPin size={20} />
-              </div>
-              <div>
-                <p className="text-sm text-muted">Location</p>
-                <p className="font-medium">{personal.location}</p>
-              </div>
-            </div>
+        <div className="mx-auto mt-16 grid max-w-5xl gap-4 lg:grid-cols-[1fr_1.6fr]">
+          <AnimatedSection className="grid content-start gap-3">
+            {channels.map(({ label, href, Icon, handle }) => (
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="card spotlight group flex items-center gap-4 p-4 transition-transform hover:-translate-y-0.5"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl border border-card-border bg-surface text-foreground transition-colors group-hover:text-accent">
+                  <Icon size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium">{label}</span>
+                  <span className="block truncate font-mono text-xs text-muted">{handle}</span>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  className="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                />
+              </a>
+            ))}
           </AnimatedSection>
 
-          <AnimatedSection delay={0.1}>
+          <AnimatedSection delay={0.08}>
             <form
               name="contact"
               method="POST"
               data-netlify="true"
+              netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
-              className="glow-card space-y-4 p-6 sm:p-8"
+              className="card relative space-y-3 overflow-hidden p-6 sm:p-8"
             >
               <input type="hidden" name="form-name" value="contact" />
+              <p className="hidden">
+                <label>
+                  Don&rsquo;t fill this out: <input name="bot-field" />
+                </label>
+              </p>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={handleChange}
-                    className="w-full rounded-lg border border-card-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                    placeholder="Your name"
-                  />
+              <div className="mb-2 flex items-center justify-between">
+                <p className="font-medium">Send a message</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  ~1 day reply
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="relative">
+                  <input id="name" name="name" type="text" required autoComplete="name" value={form.name} onChange={handleChange} placeholder="Name" className={inputCls} />
+                  <label htmlFor="name" className={labelCls}>Name</label>
                 </div>
-                <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={handleChange}
-                    className="w-full rounded-lg border border-card-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                    placeholder="you@example.com"
-                  />
+                <div className="relative">
+                  <input id="email" name="email" type="email" required autoComplete="email" value={form.email} onChange={handleChange} placeholder="Email" className={inputCls} />
+                  <label htmlFor="email" className={labelCls}>Email</label>
                 </div>
               </div>
-
-              <div>
-                <label htmlFor="subject" className="mb-1.5 block text-sm font-medium">
-                  Subject
-                </label>
-                <input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={form.subject}
-                  onChange={handleChange}
-                  className="w-full rounded-lg border border-card-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                  placeholder="Job opportunity, collaboration, etc."
-                />
+              <div className="relative">
+                <input id="subject" name="subject" type="text" required value={form.subject} onChange={handleChange} placeholder="Subject" className={inputCls} />
+                <label htmlFor="subject" className={labelCls}>Subject: job, project, collaboration…</label>
+              </div>
+              <div className="relative">
+                <textarea id="message" name="message" required rows={5} value={form.message} onChange={handleChange} placeholder="Message" className={`${inputCls} resize-none`} />
+                <label htmlFor="message" className={labelCls}>Message</label>
               </div>
 
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full resize-none rounded-lg border border-card-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                  placeholder="Tell me a bit about the role or project..."
-                />
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <p className="text-xs text-muted">
+                  {status === "error" ? (
+                    <span className="text-red-500">
+                      Something went wrong. Email me directly at {personal.email}.
+                    </span>
+                  ) : (
+                    "Your details are only used to reply to you."
+                  )}
+                </p>
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition-all hover:shadow-[0_10px_40px_-8px_var(--accent)] disabled:opacity-60"
+                >
+                  {status === "loading" ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <Send size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  )}
+                  {status === "loading" ? "Sending…" : "Send message"}
+                </button>
               </div>
 
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto"
-              >
-                <Send size={16} />
-                {status === "loading" ? "Sending..." : "Send Message"}
-              </button>
-
-              {status === "success" && (
-                <p className="text-sm font-medium text-emerald-500">
-                  Thanks for reaching out! I&rsquo;ll get back to you soon.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-sm font-medium text-red-500">
-                  Something went wrong. Please email me directly at {personal.email}.
-                </p>
-              )}
+              <AnimatePresence>
+                {status === "success" && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-card p-8 text-center"
+                  >
+                    <motion.span
+                      initial={{ scale: 0.5, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                    >
+                      <CheckCircle2 size={44} className="text-accent" />
+                    </motion.span>
+                    <p className="text-lg font-semibold">Message sent. Thank you!</p>
+                    <p className="text-sm text-muted">I&rsquo;ll get back to you soon.</p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="mt-2 text-sm text-accent hover:underline"
+                    >
+                      Send another
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </form>
           </AnimatedSection>
         </div>

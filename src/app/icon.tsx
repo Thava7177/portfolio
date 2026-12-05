@@ -1,10 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const size = {
-  width: 32,
-  height: 32,
-};
+export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -17,10 +14,11 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 6,
-          background: "linear-gradient(135deg, #4f46e5, #06b6d4)",
-          color: "#ffffff",
-          fontSize: 17,
+          borderRadius: 16,
+          background: "#08090b",
+          border: "2px solid #3ee08f",
+          color: "#3ee08f",
+          fontSize: 13,
           fontWeight: 700,
           fontFamily: "sans-serif",
           letterSpacing: "-0.05em",

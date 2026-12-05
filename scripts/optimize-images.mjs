@@ -8,8 +8,7 @@ const certsOut = path.join(root, "public", "certificates");
 
 await mkdir(certsOut, { recursive: true });
 
-// profile.jpg / profile-about-light.jpg / profile-about-dark.jpg are
-// generated separately by scripts/process-profile-images.mjs.
+// profile.jpg is generated separately by scripts/process-profile-images.mjs.
 
 const certificates = [
   {

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/resume";
 import { getAllSlugs } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://thavamurugan.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const postEntries: MetadataRoute.Sitemap = getAllSlugs().map((slug) => ({

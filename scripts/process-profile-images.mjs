@@ -20,19 +20,4 @@ await sharp(profileSrc)
   .toFile(path.join(imagesOut, "profile.jpg"));
 console.log("profile: profile-source.png -> public/images/profile.jpg");
 
-// About section photos: 2048x2048 squares, themed to match light/dark
-// mode. Crop to 4:5 to match the about section's aspect-[4/5] frame.
-const aboutShots = [
-  { src: "profile-about-light-source.png", out: "profile-about-light.jpg" },
-  { src: "profile-about-dark-source.png", out: "profile-about-dark.jpg" },
-];
-
-for (const shot of aboutShots) {
-  await sharp(path.join(assetDir, shot.src))
-    .resize({ width: 900, height: 1125, fit: "cover", position: "centre" })
-    .jpeg({ quality: 85, mozjpeg: true })
-    .toFile(path.join(imagesOut, shot.out));
-  console.log(`about: ${shot.src} -> public/images/${shot.out}`);
-}
-
 console.log("Done.");

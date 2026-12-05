@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/resume";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://thavamurugan.dev";
 
 export default function robots(): MetadataRoute.Robots {
   return {

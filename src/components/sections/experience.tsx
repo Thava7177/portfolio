@@ -1,70 +1,91 @@
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
-import { SectionHeading } from "@/components/section-heading";
+import { Accent, SectionHeading } from "@/components/section-heading";
 import { experience } from "@/data/resume";
 
 export function Experience() {
   return (
-    <section
-      id="experience"
-      className="section-padding border-b border-card-border/80 bg-card/40"
-    >
-      <Container>
+    <section id="experience" className="section-padding relative border-t border-card-border">
+      <div aria-hidden className="absolute inset-0 bg-grid mask-fade-y opacity-60" />
+      <Container className="relative">
         <SectionHeading
+          index="02"
           eyebrow="Experience"
-          title="Where I've worked"
-          description="My current role focuses on GIS web applications, geospatial data tooling, and AI-assisted workflow automation for enterprise utility clients."
+          title={
+            <>
+              Where I&rsquo;ve been <Accent>shipping</Accent>.
+            </>
+          }
+          description="GIS web applications, geospatial data tooling and AI-assisted automation for enterprise utility clients."
         />
 
-        <div className="space-y-8">
-          {experience.map((job, i) => (
+        <ol className="relative space-y-6">
+          {experience.map((job) => (
             <AnimatedSection
+              as="li"
               key={job.company}
-              delay={i * 0.1}
-              className="glow-card p-6 sm:p-8"
+              className="card spotlight grid gap-8 overflow-hidden p-6 sm:p-9 lg:grid-cols-[18rem_1fr] lg:gap-12"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-accent/10 p-3 text-accent">
-                    <Briefcase size={22} />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-bold sm:text-xl">{job.role}</h3>
-                      {job.current && (
-                        <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 font-medium text-accent">{job.company}</p>
-                  </div>
+              <div className="lg:self-start">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-muted">{job.period}</span>
+                  {job.current && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                      Now
+                    </span>
+                  )}
                 </div>
-
-                <div className="space-y-1.5 text-sm text-muted">
-                  <p className="flex items-center gap-1.5">
-                    <Calendar size={14} className="text-accent" />
-                    {job.period}
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-accent" />
-                    {job.location}
-                  </p>
-                </div>
+                <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-tight">
+                  {job.company.replace(" (India) Pvt. Ltd.", "")}
+                </h3>
+                <p className="mt-2 text-sm text-foreground/80">{job.role}</p>
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
+                  <MapPin size={12} />
+                  {job.location}
+                </p>
+                {job.stack && (
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {job.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-md border border-card-border bg-surface px-2 py-1 font-mono text-[11px] text-muted"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <ul className="mt-5 space-y-2.5 sm:pl-16">
-                {job.highlights.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <div>
+                {job.summary && (
+                  <p className="mb-6 text-pretty text-lg leading-relaxed text-foreground/90">
+                    {job.summary}
+                  </p>
+                )}
+                <ul className="divide-y divide-card-border border-y border-card-border">
+                  {job.highlights.map((point, i) => (
+                    <li
+                      key={point}
+                      className="group flex gap-5 py-4 text-sm leading-relaxed text-muted transition-colors hover:text-foreground"
+                    >
+                      <span className="mt-0.5 font-mono text-[11px] text-accent/80">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1">{point}</span>
+                      <ArrowUpRight
+                        size={14}
+                        className="mt-1 shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </AnimatedSection>
           ))}
-        </div>
+        </ol>
       </Container>
     </section>
   );

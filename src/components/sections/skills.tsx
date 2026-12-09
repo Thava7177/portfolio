@@ -46,7 +46,7 @@ export function Skills() {
           description="Full-stack web development meets GIS tooling and AI-driven automation."
         />
 
-        <div className="grid auto-rows-[minmax(10rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:auto-rows-[minmax(10rem,auto)] sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {groups.map((group, i) => {
             const m = meta[group.category] ?? { icon: Code2, span: "" };
             const Icon = m.icon;
@@ -54,7 +54,7 @@ export function Skills() {
               <AnimatedSection
                 key={group.category}
                 delay={(i % 4) * 0.06}
-                className={`card spotlight flex flex-col overflow-hidden p-6 ${m.span}`}
+                className={`card spotlight flex flex-col overflow-hidden p-5 sm:p-6 ${m.span}`}
               >
                 {m.featured && group.category === "GIS & Spatial" && (
                   <svg
@@ -83,7 +83,7 @@ export function Skills() {
                   </span>
                 </div>
                 <h3
-                  className={`mt-5 font-semibold tracking-tight ${
+                  className={`mt-3 font-semibold tracking-tight sm:mt-5 ${
                     m.featured ? "text-xl" : "text-base"
                   }`}
                 >

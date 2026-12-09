@@ -59,8 +59,10 @@ export function CommandPalette() {
         icon: Copy,
         hint: personal.email,
         run: () => {
-          navigator.clipboard?.writeText(personal.email);
-          setToast("Email copied to clipboard");
+          navigator.clipboard
+            ?.writeText(personal.email)
+            .then(() => setToast("Email copied to clipboard"))
+            .catch(() => setToast(personal.email));
         },
       },
       {

@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   description:
     "Notes on GIS web development, workflow automation with n8n, and AI-assisted tooling, written from real project experience.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog",
+    description:
+      "Notes on GIS web development, workflow automation with n8n, and AI-assisted tooling, written from real project experience.",
+    url: "/blog",
+    type: "website",
+  },
 };
 
 export default function BlogPage() {

@@ -218,10 +218,31 @@ export function Hero() {
             {...fadeUp(0.08)}
             className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]"
           >
-            <span className="mb-6 block font-mono text-xs font-normal uppercase tracking-[0.22em] text-muted sm:text-sm">
+            {/* Phones & tablets: face + name up front, since the portrait card is below the fold. */}
+            <span className="mb-6 flex items-center gap-3.5 lg:hidden">
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-accent/70 ring-offset-2 ring-offset-background">
+                <Image
+                  src={personal.profileImage}
+                  alt=""
+                  fill
+                  priority
+                  sizes="56px"
+                  className="object-cover object-[50%_25%]"
+                />
+              </span>
+              <span className="block">
+                <span className="block text-lg font-semibold tracking-tight text-foreground">
+                  {personal.name}
+                </span>
+                <span className="block font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-muted">
+                  GIS &amp; Full-Stack Developer
+                </span>
+              </span>
+            </span>
+            <span className="mb-6 hidden font-mono text-sm font-normal uppercase tracking-[0.22em] text-muted lg:block">
               {personal.name}
-              <span className="mx-2 hidden text-accent sm:inline">/</span>
-              <span className="mt-1 block sm:mt-0 sm:inline">GIS &amp; Full-Stack Developer</span>
+              <span className="mx-2 text-accent">/</span>
+              GIS &amp; Full-Stack Developer
             </span>
             <span className="block">I design &amp; build</span>
             <span className="block">

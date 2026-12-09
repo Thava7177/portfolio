@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Award, GraduationCap, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Award, BadgeCheck, GraduationCap, Maximize2 } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
 import { Accent, SectionHeading } from "@/components/section-heading";
@@ -47,7 +47,7 @@ export function Education() {
                   <span className="text-sm font-medium text-accent">{edu.score}</span>
                   {edu.image && (
                     <LightboxTrigger src={edu.image} alt={`${edu.degree} certificate`}>
-                      <span className="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-foreground">
+                      <span className="-m-2 inline-flex items-center gap-1.5 p-2 text-xs text-muted transition-colors hover:text-foreground">
                         <Maximize2 size={12} /> Certificate
                       </span>
                     </LightboxTrigger>
@@ -63,11 +63,11 @@ export function Education() {
               <AnimatedSection
                 key={cert.title}
                 delay={(i % 4) * 0.06}
-                className="card spotlight group flex flex-col overflow-hidden"
+                className="card spotlight group flex flex-row overflow-hidden sm:flex-col"
               >
                 {cert.image ? (
-                  <LightboxTrigger src={cert.image} alt={cert.title} className="w-full">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-card-border bg-surface">
+                  <LightboxTrigger src={cert.image} alt={cert.title} className="w-28 shrink-0 sm:w-full">
+                    <div className="relative h-full min-h-32 w-full overflow-hidden border-r border-card-border bg-surface sm:aspect-[4/3] sm:h-auto sm:min-h-0 sm:border-b sm:border-r-0">
                       <Image
                         src={cert.image}
                         alt={cert.title}
@@ -76,25 +76,37 @@ export function Education() {
                         className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
-                      <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-card/90 text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100">
+                      <span className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-full bg-card/90 text-foreground shadow transition-opacity sm:bottom-3 sm:right-3 sm:h-8 sm:w-8 sm:opacity-0 sm:group-hover:opacity-100">
                         <Maximize2 size={14} />
                       </span>
                     </div>
                   </LightboxTrigger>
                 ) : (
-                  <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-card-border bg-surface">
+                  <div className="relative flex w-28 shrink-0 items-center justify-center overflow-hidden border-r border-card-border bg-surface sm:aspect-[4/3] sm:w-full sm:border-b sm:border-r-0">
                     <div className="absolute inset-0 bg-grid opacity-70" />
-                    <div className="relative grid h-16 w-16 place-items-center rounded-2xl border border-accent-2/30 bg-accent-2/10 text-accent-2">
-                      <Award size={28} />
+                    <div className="relative grid h-12 w-12 place-items-center rounded-2xl border border-accent-2/30 bg-accent-2/10 text-accent-2 sm:h-16 sm:w-16">
+                      <Award size={24} />
                     </div>
                   </div>
                 )}
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
                     {cert.issuer.split(" — ")[0]} · {cert.date}
                   </p>
                   <h3 className="mt-2 text-sm font-semibold leading-snug">{cert.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">{cert.description}</p>
+                  <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{cert.description}</p>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="-my-1.5 mt-2.5 inline-flex items-center gap-1.5 self-start py-1.5 text-xs font-medium text-accent hover:underline sm:mt-2.5"
+                    >
+                      <BadgeCheck size={13} />
+                      {cert.url.includes("/certificates/") ? "Verify certificate" : "View on HackerRank"}
+                      <ArrowUpRight size={12} />
+                    </a>
+                  )}
                 </div>
               </AnimatedSection>
             ))}

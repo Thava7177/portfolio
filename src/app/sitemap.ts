@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/resume";
-import { getAllSlugs } from "@/lib/blog";
+import { getAllPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const postEntries: MetadataRoute.Sitemap = getAllSlugs().map((slug) => ({
-    url: `${siteUrl}/blog/${slug}`,
-    lastModified: new Date(),
+  const posts = getAllPosts();
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    priority: 0.6,
   }));
 
   return [
@@ -19,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: posts[0] ? new Date(posts[0].date) : new Date(),
       priority: 0.8,
     },
     ...postEntries,

@@ -5,19 +5,17 @@ const root = path.resolve(import.meta.dirname, "..");
 const assetDir = path.join(root, "asset");
 const imagesOut = path.join(root, "public", "images");
 
-// Hero photo: light lavender-white studio background (#f8f3f8).
-// Crop a tight head-and-shoulders square (the source has a lot of empty
-// headroom) for the hero's circular avatar frame.
-const profileSrc = path.join(assetDir, "profile-source.png");
-const CROP_SIZE = 1200;
-const CROP_LEFT = 316; // centered on the subject (x 402-1430)
-const CROP_TOP = 708; // ~7% headroom above the hairline (y starts at 788)
-
-await sharp(profileSrc)
-  .extract({ left: CROP_LEFT, top: CROP_TOP, width: CROP_SIZE, height: CROP_SIZE })
-  .resize({ width: 800 })
-  .jpeg({ quality: 88, mozjpeg: true })
+// Hero photo (denim jacket, square source). Shown in the hero "feature inspector" card,
+// the JSON-LD and the Open Graph image.
+await sharp(path.join(assetDir, "thavam_image_2.png"))
+  .resize({ width: 800, height: 800, fit: "cover" })
+  .jpeg({ quality: 84, mozjpeg: true })
   .toFile(path.join(imagesOut, "profile.jpg"));
-console.log("profile: profile-source.png -> public/images/profile.jpg");
+console.log("profile: thavam_image_2.png -> public/images/profile.jpg");
 
-console.log("Done.");
+// Vintage studio portrait (tall source). Shown as the film-style card in the About section.
+await sharp(path.join(assetDir, "thavam_image_1.png"))
+  .resize({ width: 640 })
+  .jpeg({ quality: 82, mozjpeg: true })
+  .toFile(path.join(imagesOut, "about-portrait.jpg"));
+console.log("about: thavam_image_1.png -> public/images/about-portrait.jpg");

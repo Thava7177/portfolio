@@ -46,7 +46,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-muted transition-colors hover:text-foreground">
+                  <Link href={n.href} className="-my-1 inline-block py-1.5 text-muted transition-colors hover:text-foreground">
                     {n.label}
                   </Link>
                 </li>

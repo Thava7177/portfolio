@@ -103,14 +103,16 @@ node scripts/optimize-images.mjs
 
 This resizes and compresses them into `public/certificates/`.
 
-The hero photo is handled separately. Replace `asset/profile-source.png`,
+Photos are handled separately. Put the originals in `asset/`
+(`thavam_image_2.png` = hero photo, `thavam_image_1.png` = About portrait),
 then run:
 
 ```bash
 node scripts/process-profile-images.mjs
 ```
 
-This writes `public/images/profile.jpg`.
+This writes `public/images/profile.jpg` and `public/images/about-portrait.jpg`.
+Keep large originals out of `public/`: everything there is deployed.
 
 ## Deploying to Netlify
 
@@ -125,9 +127,9 @@ This writes `public/images/profile.jpg`.
 
 ## Things to double-check before/after deploying
 
-- **Site URL**: `siteUrl` in `src/data/resume.ts` is a placeholder
-  (`https://thavamurugan.dev`). It feeds metadata, the sitemap, robots.txt and
-  JSON-LD — update it to your real Netlify URL or custom domain.
+- **Site URL**: `siteUrl` in `src/data/resume.ts` is read from Netlify's `URL`
+  build variable, so it always matches your live address (custom domain once
+  connected). Set a `SITE_URL` environment variable in Netlify to override it.
 - **Map coordinates / availability**: `personal.coordinates`, `personal.available`
   and `personal.roles` (the rotating hero words) are also in `src/data/resume.ts`.
 - **Social links**: verify the LinkedIn and HackerRank URLs in

@@ -1,3 +1,5 @@
+import { readFile } from "fs/promises";
+import path from "path";
 import { ImageResponse } from "next/og";
 import { personal } from "@/data/resume";
 
@@ -6,7 +8,9 @@ export const alt = `${personal.name} — GIS & Full-Stack Developer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const photo = await readFile(path.join(process.cwd(), "public", personal.profileImage));
+  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const rings = Array.from({ length: 10 }, (_, i) => 80 + i * 55);
   return new ImageResponse(
     (
@@ -36,6 +40,23 @@ export default function OpengraphImage() {
             }}
           />
         ))}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photoSrc}
+          alt=""
+          width={320}
+          height={320}
+          style={{
+            position: "absolute",
+            right: 90,
+            top: 155,
+            width: 320,
+            height: 320,
+            borderRadius: 160,
+            border: "6px solid #3ee08f",
+            objectFit: "cover",
+          }}
+        />
         <div
           style={{
             display: "flex",

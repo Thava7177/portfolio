@@ -29,6 +29,13 @@ export async function generateMetadata({
         type: "article",
         publishedTime: post.date,
         tags: post.tags,
+        images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: post.title,
+        description: post.excerpt,
+        images: ["/opengraph-image"],
       },
     };
   } catch {
@@ -74,7 +81,7 @@ export default async function BlogPostPage({
       <Container className="relative max-w-3xl">
         <Link
           href="/blog"
-          className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          className="group -my-2 inline-flex items-center gap-2 py-2 text-sm text-muted transition-colors hover:text-foreground"
         >
           <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
           All posts

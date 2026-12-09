@@ -12,6 +12,7 @@ export const personal = {
   phone: "+91 6374676042",
   resumeUrl: "/Thavamurugan_M_Resume.pdf",
   profileImage: "/images/profile.jpg",
+  aboutImage: "/images/about-portrait.jpg",
   // Shown in the hero "feature inspector" card and the location widget.
   coordinates: { lat: 12.9675, lng: 80.1491 },
   timezone: "Asia/Kolkata",
@@ -67,7 +68,7 @@ export const experience: ExperienceItem[] = [
       "Building GIS platforms, spatial data pipelines, and AI-assisted automation for enterprise utility-network clients.",
     stack: ["React", "MapLibre GL", "FastAPI", "PostGIS", "Smallworld Magik", "n8n", "Jenkins", "Linux", "Python", "LLMs"],
     highlights: [
-      "Developed and maintained GIS-based web applications for utility network management, enabling public hosting and geospatial data visualization.",
+      "Developed and maintained GIS-based web applications for utility network management, including public hosting, geospatial data visualization and a sketching tool that lets field teams annotate and draw directly on maps.",
       "Built workflow automations using n8n for Outlook Mail integration, streamlining team communication and notification pipelines.",
       "Developed a Role-Based AI (RAG-based AI) system integrated into existing workflows to handle client-specific query routing and intelligent responses.",
       "Worked with Smallworld Magik CIM Export to extract and process utility network data per client requirements, ensuring accurate spatial data delivery.",
@@ -75,7 +76,6 @@ export const experience: ExperienceItem[] = [
       "Built EO Tracing and PNI Tracing in the GIS web application, delivering fiber-level network tracing so users can follow a connection strand by strand.",
       "Set up Jenkins automation to test and deploy the web application on Linux servers, stopping the old instances and bringing the new ones up automatically.",
       "Provide ongoing maintenance and support for Smallworld (SW) applications: fixing issues, handling client requests and keeping production environments stable.",
-      "Designed and integrated a geospatial sketching tool into the GIS web application, enabling field teams to annotate and draw directly on maps.",
       "Collaborated closely with the GIS team and cross-functional stakeholders to gather requirements and deliver solutions on schedule.",
     ],
   },
@@ -280,6 +280,8 @@ export interface Certification {
   date: string;
   description: string;
   image?: string;
+  /** Public verification link (e.g. HackerRank certificate or profile). */
+  url?: string;
 }
 
 export const certifications: Certification[] = [
@@ -287,7 +289,8 @@ export const certifications: Certification[] = [
     title: "Python (Basic) — 5-Star Gold Badge",
     issuer: "HackerRank",
     date: "June 2024",
-    description: "Completed the Python Skill Assessment with a 5-Star Gold Badge.",
+    description: "Verified Python (Basic) certificate, plus a 5-Star Gold Badge in Python.",
+    url: "https://www.hackerrank.com/certificates/a6bec6cb6b58",
   },
   {
     title: "SQL (Basic) — Certificate of Accomplishment",
@@ -295,12 +298,14 @@ export const certifications: Certification[] = [
     date: "January 2025",
     description: "Cleared the SQL Skill Assessment with a 3-Star Bronze Badge in MySQL.",
     image: "/certificates/hackerrank-sql.jpg",
+    url: "https://www.hackerrank.com/certificates/5a05c7269567",
   },
   {
     title: "C++ — 3-Star Bronze Badge",
     issuer: "HackerRank",
     date: "2024",
     description: "Achieved a 3-Star Bronze Badge in C++ for consistent coding performance.",
+    url: "https://www.hackerrank.com/profile/thavamurugan7177",
   },
   {
     title: "Computer Hardware & Networking",
@@ -308,6 +313,20 @@ export const certifications: Certification[] = [
     date: "September 2023",
     description: "Certificate Programme in Computer Hardware & Networking — First Class (195/300).",
     image: "/certificates/hardware-networking.jpg",
+  },
+  {
+    title: "Workshop on Internet of Things",
+    issuer: "Roborian, Maruthupandiyar College",
+    date: "February 2023",
+    description: "Certificate of Participation for a two-day hands-on workshop on the Internet of Things.",
+    image: "/certificates/iot-workshop.jpg",
+  },
+  {
+    title: "Diploma in Desktop Publishing",
+    issuer: "CCS Computer Education",
+    date: "2015 – 2016",
+    description: "CorelDRAW, PageMaker & Photoshop — passed with 98%, First Class.",
+    image: "/certificates/desktop-publishing.jpg",
   },
   {
     title: "Programming in C",
@@ -323,20 +342,6 @@ export const certifications: Certification[] = [
     description: "Certificate in Programming Techniques, under the School-University-Industry-Tie-Up Scheme — First Class (189/300).",
     image: "/certificates/programming-techniques.jpg",
   },
-  {
-    title: "Diploma in Desktop Publishing",
-    issuer: "CCS Computer Education",
-    date: "2015 – 2016",
-    description: "CorelDRAW, PageMaker & Photoshop — passed with 98%, First Class.",
-    image: "/certificates/desktop-publishing.jpg",
-  },
-  {
-    title: "Workshop on Internet of Things",
-    issuer: "Roborian, Maruthupandiyar College",
-    date: "February 2023",
-    description: "Certificate of Participation for a two-day hands-on workshop on the Internet of Things.",
-    image: "/certificates/iot-workshop.jpg",
-  },
 ];
 
 export const nav = [
@@ -349,4 +354,10 @@ export const nav = [
   { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
-export const siteUrl = "https://thavamurugan.dev";
+// The live site address. Netlify sets URL during every build (your custom domain once
+// one is connected, otherwise the *.netlify.app address). Set SITE_URL to override.
+// Only read on the server: metadata, sitemap, robots.txt and JSON-LD.
+export const siteUrl = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+);

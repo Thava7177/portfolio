@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, Phone, Send, Trophy } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
@@ -43,6 +43,12 @@ export function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Netlify Forms only exists on the deployed site. Locally the dev server answers
+    // 200 OK and the message goes nowhere, so don't pretend it was sent.
+    if (process.env.NODE_ENV === "development") {
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
     try {
       const response = await fetch("/", {
@@ -58,11 +64,16 @@ export function Contact() {
     }
   };
 
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personal.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = personal.social.email;
     }
@@ -94,11 +105,11 @@ export function Contact() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href={personal.social.email}
-              className="group inline-flex items-center gap-3 rounded-full bg-foreground py-3 pl-5 pr-3 text-sm font-medium text-background transition-all hover:bg-accent hover:text-accent-fg sm:text-base"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-foreground py-3 pl-4 pr-3 text-[13px] font-medium text-background transition-all hover:bg-accent hover:text-accent-fg sm:gap-3 sm:pl-5 sm:text-base"
             >
-              <Mail size={18} />
-              {personal.email}
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-background/15">
+              <Mail size={18} className="shrink-0" />
+              <span className="truncate">{personal.email}</span>
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-background/15">
                 <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
               </span>
             </a>
@@ -184,7 +195,9 @@ export function Contact() {
                 <p className="text-xs text-muted">
                   {status === "error" ? (
                     <span className="text-red-500">
-                      Something went wrong. Email me directly at {personal.email}.
+                      {process.env.NODE_ENV === "development"
+                        ? "Dev mode: the form only sends on the live Netlify site."
+                        : `Something went wrong. Email me directly at ${personal.email}.`}
                     </span>
                   ) : (
                     "Your details are only used to reply to you."

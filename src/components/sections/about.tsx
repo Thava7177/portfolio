@@ -1,10 +1,11 @@
-import { Compass, GraduationCap, Layers, Sparkles, Workflow } from "lucide-react";
+import Image from "next/image";
+import { Camera, Compass, GraduationCap, Layers, Sparkles, Workflow } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
 import { Accent, SectionHeading } from "@/components/section-heading";
 import { LocalTime } from "@/components/local-time";
 import { TopoBackground } from "@/components/topo-background";
-import { careerObjective, stats, summary } from "@/data/resume";
+import { careerObjective, personal, stats, summary } from "@/data/resume";
 
 const focus = [
   { icon: Layers, label: "GIS platforms", detail: "Fiber tracing · MapLibre · Smallworld" },
@@ -53,6 +54,30 @@ function LocationCard() {
   );
 }
 
+function PortraitCard() {
+  return (
+    <figure className="card spotlight group relative h-full min-h-[22rem] overflow-hidden">
+      <Image
+        src={personal.aboutImage}
+        alt={`Studio portrait of ${personal.name}`}
+        fill
+        sizes="(min-width: 1024px) 360px, 100vw"
+        className="object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+        <Camera size={11} /> frame_01
+      </span>
+      <figcaption className="absolute inset-x-0 bottom-0 p-5">
+        <p className="font-serif text-2xl italic text-white">The person behind the maps.</p>
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+          {personal.name} · Chennai
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function About() {
   return (
     <section id="about" className="section-padding relative">
@@ -67,8 +92,8 @@ export function About() {
           }
         />
 
-        <div className="grid gap-4 lg:grid-cols-6">
-          <AnimatedSection className="card spotlight p-7 sm:p-9 lg:col-span-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          <AnimatedSection className="card spotlight p-7 sm:p-9 md:col-span-2 lg:col-span-4">
             <p className="text-pretty text-lg leading-relaxed text-foreground/90 sm:text-xl">
               {summary.replace(/\s+/g, " ")}
             </p>
@@ -77,7 +102,7 @@ export function About() {
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:col-span-2 lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 md:col-span-2 lg:col-span-2 lg:grid-cols-2">
             {stats.map((stat, i) => (
               <AnimatedSection
                 key={stat.label}
@@ -93,11 +118,15 @@ export function About() {
             ))}
           </div>
 
-          <AnimatedSection className="lg:col-span-3">
+          <AnimatedSection className="lg:col-span-2">
+            <PortraitCard />
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.04} className="lg:col-span-2">
             <LocationCard />
           </AnimatedSection>
 
-          <AnimatedSection delay={0.08} className="card spotlight p-6 lg:col-span-3">
+          <AnimatedSection delay={0.08} className="card spotlight p-6 md:col-span-2 lg:col-span-2">
             <p className="mb-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Currently focused on
             </p>

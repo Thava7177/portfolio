@@ -1,7 +1,8 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { Container } from "@/components/container";
 import { Accent, SectionHeading } from "@/components/section-heading";
+import { ExperienceHighlights } from "@/components/experience-highlights";
 import { experience } from "@/data/resume";
 
 export function Experience() {
@@ -65,23 +66,7 @@ export function Experience() {
                     {job.summary}
                   </p>
                 )}
-                <ul className="divide-y divide-card-border border-y border-card-border">
-                  {job.highlights.map((point, i) => (
-                    <li
-                      key={point}
-                      className="group flex gap-5 py-4 text-sm leading-relaxed text-muted transition-colors hover:text-foreground"
-                    >
-                      <span className="mt-0.5 font-mono text-[11px] text-accent/80">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="flex-1">{point}</span>
-                      <ArrowUpRight
-                        size={14}
-                        className="mt-1 shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
-                      />
-                    </li>
-                  ))}
-                </ul>
+                <ExperienceHighlights items={job.highlights} />
               </div>
             </AnimatedSection>
           ))}
